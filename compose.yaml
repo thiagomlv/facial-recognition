@@ -1,0 +1,18 @@
+services:
+  ubuntu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: face-recognition
+    hostname: facerec
+    tty: true
+    stdin_open: true
+    privileged: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - DEBIAN_FRONTEND=nointeractive
+    volumes:
+      - ./src:/root/src
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    devices:
+      - /dev:/dev
